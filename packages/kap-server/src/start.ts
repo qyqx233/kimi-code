@@ -84,6 +84,7 @@ import { createTokenStore } from './services/auth/tokenStore';
 // it MUST stay above any `bootstrap()` call — registration happens at module
 // evaluation time.
 import { drainGlobalSearchDisposals, IGlobalSearchService } from './search/searchService';
+import './webSearchFlag';
 
 export interface ServerStartOptions {
   readonly host?: string;

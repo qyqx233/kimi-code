@@ -1,4 +1,4 @@
-import { startServer } from '#/start';
+import { startServer } from './start';
 
 const host = process.env['KIMI_SERVER_HOST'] ?? '127.0.0.1';
 const port = Number(process.env['KIMI_SERVER_PORT'] ?? '58627');
@@ -14,13 +14,13 @@ async function main(): Promise<void> {
     version: process.env['KIMI_SERVER_VERSION'] ?? '0.0.0-standalone',
   });
 
-  server.logger.info(
-    { address: server.address },
+  server.app.log.info(
+    { address: `${server.host}:${String(server.port)}` },
     'Kimi Code standalone server is running',
   );
 
   const shutdown = async (signal: string): Promise<void> => {
-    server.logger.info({ signal }, 'shutting down');
+    server.app.log.info({ signal }, 'shutting down');
     await server.close();
     process.exit(0);
   };

@@ -44,6 +44,7 @@ import { registerToolsRoutes } from './tools';
 import { registerTranscriptRoutes } from './transcript';
 import { registerWorkspaceFsRoutes } from './workspaceFs';
 import { registerWorkspacesRoutes } from './workspaces';
+import { registerWebSearchRoute } from './webSearch';
 
 interface ApiV1AppHost {
   register(
@@ -123,6 +124,10 @@ export async function registerApiV1Routes(
         core,
       );
       registerSearchRoutes(apiV1 as unknown as Parameters<typeof registerSearchRoutes>[0], core);
+      registerWebSearchRoute(
+        apiV1 as unknown as Parameters<typeof registerWebSearchRoute>[0],
+        core,
+      );
       registerTasksRoutes(apiV1 as unknown as Parameters<typeof registerTasksRoutes>[0], core);
       registerApprovalsRoutes(
         apiV1 as unknown as Parameters<typeof registerApprovalsRoutes>[0],
