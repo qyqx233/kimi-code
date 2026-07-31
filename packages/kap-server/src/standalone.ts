@@ -4,11 +4,13 @@ const host = process.env['KIMI_SERVER_HOST'] ?? '127.0.0.1';
 const port = Number(process.env['KIMI_SERVER_PORT'] ?? '58627');
 const logLevel = process.env['KIMI_SERVER_LOG_LEVEL'] ?? 'info';
 const webAssetsDir = process.env['KIMI_SERVER_WEB_ASSETS_DIR'];
+const insecureNoTls = process.env['KIMI_SERVER_INSECURE_NO_TLS'] === 'true';
 
 async function main(): Promise<void> {
   const server = await startServer({
     host,
     port,
+    insecureNoTls,
     logLevel: logLevel as 'trace' | 'debug' | 'info' | 'warn' | 'error' | 'fatal',
     webAssetsDir,
     version: process.env['KIMI_SERVER_VERSION'] ?? '0.0.0-standalone',
